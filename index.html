@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadoras de consumo eléctrico, ahorro y energía solar | EnergiCalc</title><meta name="description" content="Calculadoras gratuitas de consumo eléctrico, factura de la luz, electrodomésticos, potencia contratada y placas solares. Cálculos en tu navegador.">
+<meta name="theme-color" content="#10231d"><meta name="robots" content="noindex, follow"><style>:root {
+  color-scheme: light;
+  --ink: #14231d;
+  --muted: #4b5f56;
+  --navy: #10231d;
+  --panel: #183328;
+  --paper: #f4f6f1;
+  --white: #fff;
+  --accent: #ffc83d;
+  --border: #dbe2d9;
+  font: 16px/1.55 system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #1d7a55; outline-offset: 4px; }
+.hero :focus-visible, .masthead :focus-visible, .result :focus-visible { outline-color: var(--accent); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; }
+.shell { max-width: 1176px; width: calc(100% - 64px); margin-inline: auto; }
+.skip { position: absolute; top: -6rem; background: var(--white); padding: .7rem; z-index: 2; }
+.skip:focus { top: .5rem; left: .5rem; }
+.masthead { background: var(--navy); color: var(--white); border-bottom: 1px solid #2c4a3d; }
+.mast-inner, .footer-inner { display: flex; gap: 1rem; align-items: center; justify-content: space-between; min-height: 70px; }
+.mast-inner nav, .footer-inner nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+.mast-inner nav a, .footer-inner nav a { text-decoration: none; font-size: .9rem; }
+.mast-inner nav a:hover, .footer-inner nav a:hover { text-decoration: underline; }
+.brand { display: inline-flex; gap: .55rem; align-items: center; text-decoration: none; font-weight: 800; letter-spacing: -.055em; font-size: 1.45rem; }
+.mark { display: inline-flex; gap: 4px; align-items: center; justify-content: center; width: 34px; height: 32px; border-radius: 9px; background: var(--accent); flex: 0 0 auto; }
+.mark i { display: block; width: 4px; height: 15px; transform: skew(-24deg); background: var(--navy); border-radius: 1px; }
+.mark i:last-child { height: 10px; }
+.hero { color: var(--white); background: var(--navy); padding: clamp(3rem, 8vw, 7rem) 0; }
+.hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 8vw, 7rem); align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 6.4vw, 6.2rem); line-height: .98; }
+.hero h1 span { color: var(--accent); }
+.hero-copy p { max-width: 30rem; margin: 1.35rem 0 1.8rem; color: #cfdcd4; font-size: 1.13rem; }
+.button { display: inline-flex; align-items: center; gap: .8rem; justify-content: center; border: 0; background: var(--accent); color: var(--navy); border-radius: 9px; padding: .8rem 1.1rem; font: inherit; font-weight: 760; text-decoration: none; cursor: pointer; }
+.button:hover { background: #ffe08a; }
+.featured { border: 1px solid #355a49; background: var(--panel); border-radius: 19px; padding: clamp(1.2rem, 3vw, 2rem); }
+.featured h2 { font-size: clamp(1.45rem, 2vw, 2rem); }
+.featured p { color: #cfdcd4; margin: .6rem 0 1.1rem; }
+.featured a { display: flex; justify-content: space-between; padding: .9rem 0; border-top: 1px solid #3d6353; text-decoration: none; gap: .7rem; }
+.featured a span:last-child { color: var(--accent); }
+.featured a:hover span:first-child { text-decoration: underline; }
+.catalog { padding: 3.2rem 0 4.1rem; }
+.catalog h2, .related h2 { font-size: clamp(1.8rem, 4vw, 2.9rem); }
+.pills { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.pills a { text-decoration: none; border: 1px solid #c9d6cd; padding: .4rem .8rem; border-radius: 999px; background: var(--white); font-size: .9rem; }
+.pills a:hover { border-color: var(--navy); }
+.category { margin-top: 2.55rem; scroll-margin-top: 1.2rem; }
+.category h3 { font-size: 1.55rem; }
+.category > p, .tool-title > p { color: var(--muted); margin-top: .5rem; }
+.cards { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.card { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .5rem .8rem; background: var(--white); padding: 1.15rem; border: 1px solid var(--border); border-radius: 13px; text-decoration: none; }
+.card:hover { border-color: #7f9a8c; }
+.card strong { font-size: 1.03rem; line-height: 1.3; }
+.card span:not(.arrow) { color: var(--muted); font-size: .9rem; grid-column: 1; }
+.arrow { grid-column: 2; grid-row: 1; font-weight: 750; }
+footer { border-top: 1px solid var(--border); }
+.tool-page, .article { padding-block: 1.5rem 4rem; }
+.breadcrumbs { display: flex; gap: .6rem; color: var(--muted); font-size: .91rem; }
+.tool-title { padding-block: 2rem 1.45rem; max-width: 55rem; }
+.tool-title h1, .article h1 { font-size: clamp(2.1rem, 5.6vw, 4.25rem); }
+.tool-title > p { font-size: 1.1rem; }
+.workbench { display: grid; grid-template-columns: 1.2fr 1fr; align-items: start; gap: 1rem; }
+form, .result, .guidance > section { border-radius: 16px; padding: clamp(1rem, 2.75vw, 1.8rem); }
+form, .guidance > section { background: var(--white); border: 1px solid var(--border); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1.1rem; }
+.field label { display: block; font-weight: 640; font-size: .9rem; margin-bottom: .35rem; }
+.field input, .field select { width: 100%; min-height: 45px; font: inherit; color: var(--ink); background: #fafbf8; border: 1px solid #9aab9f; border-radius: 8px; padding: .48rem .6rem; }
+.field [aria-invalid=true] { border: 2px solid #a42931; }
+.feedback { color: #a42931; margin: .65rem 0; }
+.result { background: var(--panel); color: var(--white); min-height: 165px; }
+.result-placeholder, .result-label { margin-top: 1rem; color: #cfdcd4; }
+.result-value { color: var(--accent); font-size: clamp(1.65rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.result dl { display: grid; grid-template-columns: 1.25fr 1fr; margin-bottom: 0; gap: .6rem .8rem; font-size: .93rem; }
+.result dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.chart { margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid #3f5f51; }
+.chart ul { list-style: none; padding: 0; margin: .55rem 0 0; }
+.chart li { margin-top: .5rem; font-size: .9rem; }
+.chart meter { display: block; width: 100%; height: 14px; accent-color: var(--accent); }
+.chart meter::-webkit-meter-optimum-value { background: var(--accent); }
+.guidance { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0 2.7rem; }
+.guidance p, .article p { margin-top: .65rem; }
+.guidance h3, .article h2 { margin-top: 1.2rem; }
+.article { max-width: 760px; }
+@media (max-width: 850px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 32px); }
+  .hero-grid, .workbench, .guidance { grid-template-columns: 1fr; }
+  .mast-inner, .footer-inner { flex-wrap: wrap; padding-block: .7rem; gap: .3rem .8rem; }
+}
+@media (max-width: 430px) { .cards { grid-template-columns: 1fr; } }
+@media (max-width: 350px) { .fields { grid-template-columns: 1fr; } }
+.mark { border-radius: 50%; }
+.mark i { transform: skew(-28deg); }
+.article ul { padding-left: 1.2rem; }
+.article h2 { margin-top: 1.6rem; }
+.article p { margin-top: .7rem; max-width: 46rem; }
+.guidance h3 { margin-top: 1rem; font-size: 1.02rem; }
+.offers { margin-top: 1.5rem; border: 1px dashed var(--border); border-radius: 16px; padding: 1.2rem; }
+</style></head>
+<body><a href="#contenido" class="skip">Saltar al contenido</a>
+<header class="masthead"><div class="shell mast-inner"><a class="brand" href="#/"><span class="mark" aria-hidden="true"><i></i><i></i></span>EnergiCalc</a>
+<nav aria-label="Navegación principal"><a href="#/#calculadoras">Calculadoras</a><a href="#/metodologia/">Metodología</a></nav></div></header><main id="contenido" tabindex="-1"><div data-preview-route="/"><section class="hero"><div class="shell hero-grid">
+<div class="hero-copy"><h1>Lo que gasta<br> tu casa<span>.</span></h1>
+<p>Pasa vatios a kWh y euros, revisa tu factura de la luz, elige potencia y calcula si te salen las placas solares. Todo se calcula en tu navegador.</p>
+<a class="button" href="#/#calculadoras">Ver las 17 calculadoras <span aria-hidden="true">↓</span></a></div>
+<div class="featured"><h2>Empieza por aquí</h2>
+<p>Las tres consultas más habituales sobre la luz de casa.</p>
+<a href="#/calculadoras/consumo-electrico-kwh/"><span>Cuántos kWh gasta un aparato</span><span aria-hidden="true">↗</span></a>
+<a href="#/calculadoras/factura-luz/"><span>Estimar la factura de la luz</span><span aria-hidden="true">↗</span></a>
+<a href="#/calculadoras/numero-placas-solares/"><span>Cuántas placas solares necesito</span><span aria-hidden="true">↗</span></a></div>
+</div></section>
+<section class="shell catalog" id="calculadoras"><div class="catalog-head"><h2>Calculadoras de energía</h2>
+<nav class="pills" aria-label="Categorías"><a href="#/#consumo">Consumo y factura</a><a href="#/#hogar">Climatización y electrodomésticos</a><a href="#/#instalacion">Potencia e instalación</a><a href="#/#solar">Energía solar</a></nav></div>
+<section class="category" id="consumo"><h3>Consumo y factura</h3><p>Pasa vatios a kWh y euros, estima la factura y compara tarifas con tus propios precios.</p><div class="cards"><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/coste-electricidad/">
+<strong>Coste de la electricidad</strong><span>Convierte los kWh consumidos en dinero con tu precio por kWh y el porcentaje de impuestos que aplica tu país.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/factura-luz/">
+<strong>Factura de la luz</strong><span>Estima tu factura con término de potencia, energía, impuesto eléctrico, contador e IVA, usando los precios de tu contrato.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/tarifa-horaria/">
+<strong>Tarifa con tramos horarios</strong><span>Comprueba si te conviene una tarifa con precios de punta, llano y valle según cómo repartes tu consumo.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section><section class="category" id="hogar"><h3>Climatización y electrodomésticos</h3><p>Calcula lo que gastan los aparatos que más pesan en la factura de casa.</p><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/lavadora-secadora/">
+<strong>Consumo de lavadora y secadora</strong><span>Calcula cuánto cuestan al año tus coladas y cuánto añade la secadora según la energía por ciclo de cada aparato.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-horno/">
+<strong>Consumo del horno</strong><span>Calcula cuánto cuesta cada horneado y el gasto anual del horno según su potencia y el tiempo de uso.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/renovar-frigorifico/">
+<strong>Ahorro al cambiar de frigorífico</strong><span>Compara el consumo de tu frigorífico actual con uno nuevo y calcula en cuántos años recuperas la compra.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/ahorro-bombillas-led/">
+<strong>Ahorro con bombillas LED</strong><span>Calcula lo que ahorras al cambiar bombillas incandescentes o halógenas por LED y cuándo recuperas la inversión.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-modo-espera/">
+<strong>Consumo en modo espera</strong><span>Descubre cuánto gastan al año los aparatos que se quedan en espera con el piloto encendido.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section><section class="category" id="instalacion"><h3>Potencia e instalación</h3><p>Estima la potencia contratada y convierte amperios, voltios y vatios.</p><div class="cards"><a class="card" href="#/calculadoras/potencia-contratada/">
+<strong>Potencia contratada</strong><span>Suma los aparatos que funcionan a la vez y obtén la potencia orientativa para tu vivienda en pasos de 0,1 kW.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/amperios-vatios/">
+<strong>Amperios a vatios</strong><span>Convierte entre amperios y vatios en monofásico o trifásico con la tensión y el factor de potencia que elijas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section><section class="category" id="solar"><h3>Energía solar</h3><p>Dimensiona placas y baterías y calcula la amortización del autoconsumo.</p><div class="cards"><a class="card" href="#/calculadoras/numero-placas-solares/">
+<strong>Número de placas solares</strong><span>Calcula cuántas placas necesitas para cubrir una parte de tu consumo anual con la irradiación de tu ubicación.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/amortizacion-placas-solares/">
+<strong>Amortización de placas solares</strong><span>Calcula en cuántos años recuperas una instalación de autoconsumo y el beneficio a lo largo de su vida útil.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/baterias-solares/">
+<strong>Capacidad de baterías solares</strong><span>Calcula la capacidad nominal de batería en kWh y amperios hora para cubrir tu consumo nocturno.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></section></div><div data-preview-route="/calculadoras/consumo-electrico-kwh/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#consumo">Consumo y factura</a></nav>
+<header class="tool-title"><h1>Calculadora de consumo eléctrico en kWh</h1><p>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</p></header>
+<div class="workbench">
+<form data-calculator="consumo-electrico-kwh" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="consumo-electrico-kwh-watts">Potencia del aparato (W)</label>
+<input name="watts" id="consumo-electrico-kwh-watts" type="text" inputmode="decimal" autocomplete="off"
+ value="1000" data-min="0" data-max="100000"></div><div class="field"><label for="consumo-electrico-kwh-units">Número de aparatos iguales</label>
+<input name="units" id="consumo-electrico-kwh-units" type="text" inputmode="numeric" autocomplete="off"
+ value="1" data-min="1" data-max="1000"></div><div class="field"><label for="consumo-electrico-kwh-hours">Horas de uso al día</label>
+<input name="hours" id="consumo-electrico-kwh-hours" type="text" inputmode="decimal" autocomplete="off"
+ value="4" data-min="0" data-max="24"></div><div class="field"><label for="consumo-electrico-kwh-days">Días de uso al mes</label>
+<input name="days" id="consumo-electrico-kwh-days" type="text" inputmode="decimal" autocomplete="off"
+ value="30" data-min="0" data-max="31"></div></div><p class="feedback" id="consumo-electrico-kwh-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Consumo (kWh) = potencia (W) × unidades × horas ÷ 1.000. El consumo mensual multiplica el diario por los días de uso, y el anual por 12 meses.</p><p>La potencia de la placa es un máximo. Muchos aparatos trabajan por debajo o a ciclos, así que un medidor de enchufe da la cifra real.</p><p><a href="https://www.idae.es/ahorra-energia">Consejos de ahorro de energía · IDAE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Un radiador de 1.000 W encendido 4 horas al día consume 4 kWh diarios. En 30 días son 120 kWh y en un año 1.440 kWh.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Qué diferencia hay entre W y kWh?</h3><p>El vatio mide potencia en un instante. El kilovatio hora mide energía: 1 kWh es una potencia de 1.000 W durante una hora.</p><h3>¿Dónde veo la potencia de un aparato?</h3><p>En la placa de características, el manual o la etiqueta energética. Si indica amperios, multiplica por la tensión de red.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/coste-electricidad/">
+<strong>Coste de la electricidad</strong><span>Convierte los kWh consumidos en dinero con tu precio por kWh y el porcentaje de impuestos que aplica tu país.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/factura-luz/">
+<strong>Factura de la luz</strong><span>Estima tu factura con término de potencia, energía, impuesto eléctrico, contador e IVA, usando los precios de tu contrato.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/tarifa-horaria/">
+<strong>Tarifa con tramos horarios</strong><span>Comprueba si te conviene una tarifa con precios de punta, llano y valle según cómo repartes tu consumo.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/coste-electricidad/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#consumo">Consumo y factura</a></nav>
+<header class="tool-title"><h1>Calculadora de coste de electricidad: de kWh a euros</h1><p>Convierte los kWh consumidos en dinero con tu precio por kWh y el porcentaje de impuestos que aplica tu país.</p></header>
+<div class="workbench">
+<form data-calculator="coste-electricidad" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="coste-electricidad-currency">Moneda de todos los importes</label><select name="currency" id="coste-electricidad-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="coste-electricidad-kwh">Energía consumida (kWh)</label>
+<input name="kwh" id="coste-electricidad-kwh" type="text" inputmode="decimal" autocomplete="off"
+ value="300" data-min="0" data-max="10000000"></div><div class="field"><label for="coste-electricidad-price">Precio del kWh sin impuestos</label>
+<input name="price" id="coste-electricidad-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,13" data-min="0" data-max="100"></div><div class="field"><label for="coste-electricidad-tax">Impuestos sobre el consumo (%)</label>
+<input name="tax" id="coste-electricidad-tax" type="text" inputmode="decimal" autocomplete="off"
+ value="21" data-min="0" data-max="100"></div></div><p class="feedback" id="coste-electricidad-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Coste = kWh × precio por kWh × (1 + impuestos ÷ 100).</p><p>Calcula solo la parte variable. Potencia contratada, alquiler del contador y cargos fijos se suman en la calculadora de factura.</p><p><a href="https://comparador.cnmc.gob.es/">Comparador de ofertas de energía · CNMC</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>300 kWh a 0,13 por kWh cuestan 39 sin impuestos. Con un 21 % de impuestos el total es 47,19 y el kWh sale a 0,1573.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Qué porcentaje de impuestos pongo?</h3><p>Si el precio ya incluye impuestos, deja 0 %. Si un impuesto se aplica sobre el importe con el otro incluido, sus porcentajes se multiplican como factores. Para estimar una factura española con sus conceptos separados, usa la calculadora de factura.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/factura-luz/">
+<strong>Factura de la luz</strong><span>Estima tu factura con término de potencia, energía, impuesto eléctrico, contador e IVA, usando los precios de tu contrato.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/tarifa-horaria/">
+<strong>Tarifa con tramos horarios</strong><span>Comprueba si te conviene una tarifa con precios de punta, llano y valle según cómo repartes tu consumo.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/factura-luz/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#consumo">Consumo y factura</a></nav>
+<header class="tool-title"><h1>Calculadora de factura de la luz en España</h1><p>Estima tu factura con término de potencia, energía, impuesto eléctrico, contador e IVA, usando los precios de tu contrato.</p></header>
+<div class="workbench">
+<form data-calculator="factura-luz" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="factura-luz-currency">Moneda de todos los importes</label><select name="currency" id="factura-luz-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="factura-luz-kw">Potencia contratada, tramo único o punta (kW)</label>
+<input name="kw" id="factura-luz-kw" type="text" inputmode="decimal" autocomplete="off"
+ value="4,6" data-min="0" data-max="50"></div><div class="field"><label for="factura-luz-days">Días del periodo facturado</label>
+<input name="days" id="factura-luz-days" type="text" inputmode="numeric" autocomplete="off"
+ value="30" data-min="1" data-max="366"></div><div class="field"><label for="factura-luz-powerPrice">Precio de potencia, tramo único o punta (por kW y día)</label>
+<input name="powerPrice" id="factura-luz-powerPrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0,1" data-min="0" data-max="10"></div><div class="field"><label for="factura-luz-valleyKw">Potencia contratada en valle (kW, 0 si no hay segundo tramo)</label>
+<input name="valleyKw" id="factura-luz-valleyKw" type="text" inputmode="decimal" autocomplete="off"
+ value="0" data-min="0" data-max="50"></div><div class="field"><label for="factura-luz-valleyPowerPrice">Precio de potencia en valle (por kW y día)</label>
+<input name="valleyPowerPrice" id="factura-luz-valleyPowerPrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0" data-min="0" data-max="10"></div><div class="field"><label for="factura-luz-kwh">Energía consumida (kWh)</label>
+<input name="kwh" id="factura-luz-kwh" type="text" inputmode="decimal" autocomplete="off"
+ value="250" data-min="0" data-max="100000"></div><div class="field"><label for="factura-luz-price">Precio de la energía (por kWh)</label>
+<input name="price" id="factura-luz-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,13" data-min="0" data-max="100"></div><div class="field"><label for="factura-luz-iee">Impuesto eléctrico (%)</label>
+<input name="iee" id="factura-luz-iee" type="text" inputmode="decimal" autocomplete="off"
+ value="5,11269632" data-min="0" data-max="100"></div><div class="field"><label for="factura-luz-ieeMinimum">Mínimo del impuesto eléctrico por kWh (0 si no aplica)</label>
+<input name="ieeMinimum" id="factura-luz-ieeMinimum" type="text" inputmode="decimal" autocomplete="off"
+ value="0,001" data-min="0" data-max="10"></div><div class="field"><label for="factura-luz-meter">Alquiler del contador (por día)</label>
+<input name="meter" id="factura-luz-meter" type="text" inputmode="decimal" autocomplete="off"
+ value="0,0266" data-min="0" data-max="10"></div><div class="field"><label for="factura-luz-vat">IVA (%)</label>
+<input name="vat" id="factura-luz-vat" type="text" inputmode="decimal" autocomplete="off"
+ value="21" data-min="0" data-max="100"></div></div><p class="feedback" id="factura-luz-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Desglose de la factura</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>La potencia se calcula como kW × días × precio diario en cada tramo y después se suma. El impuesto eléctrico es el mayor entre el porcentaje sobre potencia y energía y el mínimo por kWh. El IVA incluye potencia, energía, impuesto eléctrico y alquiler.</p><p>Los precios e impuestos iniciales son ejemplos editables. Usa los de tu factura y su periodo. Introduce el precio medio ponderado si hay varios precios de energía. El cálculo omite bono social, descuentos y servicios adicionales.</p><p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741">Ley 38/1992 de Impuestos Especiales, impuesto sobre la electricidad · BOE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Con 4,6 kW durante 30 días a 0,10 por kW y día, la potencia cuesta 13,80. Con 250 kWh a 0,13 la energía suma 32,50. Con alquiler diario de 0,0266, impuesto eléctrico general e IVA del 21 %, el total ronda 59,85 €.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿De dónde sale el 5,11269632 %?</h3><p>Es el tipo general del impuesto especial sobre la electricidad en la Ley 38/1992. Comprueba en tu factura si se aplica un tipo distinto en tu periodo.</p><h3>¿Cuánto cuesta el alquiler del contador?</h3><p>Para contadores digitales domésticos monofásicos suele figurar en torno a 0,81 al mes. Usa el importe diario de tu factura.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/coste-electricidad/">
+<strong>Coste de la electricidad</strong><span>Convierte los kWh consumidos en dinero con tu precio por kWh y el porcentaje de impuestos que aplica tu país.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/tarifa-horaria/">
+<strong>Tarifa con tramos horarios</strong><span>Comprueba si te conviene una tarifa con precios de punta, llano y valle según cómo repartes tu consumo.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/tarifa-horaria/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#consumo">Consumo y factura</a></nav>
+<header class="tool-title"><h1>Comparador de tarifa con discriminación horaria o precio único</h1><p>Comprueba si te conviene una tarifa con precios de punta, llano y valle según cómo repartes tu consumo.</p></header>
+<div class="workbench">
+<form data-calculator="tarifa-horaria" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="tarifa-horaria-currency">Moneda de todos los importes</label><select name="currency" id="tarifa-horaria-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="tarifa-horaria-kwh">Consumo mensual (kWh)</label>
+<input name="kwh" id="tarifa-horaria-kwh" type="text" inputmode="decimal" autocomplete="off"
+ value="250" data-min="0" data-max="100000"></div><div class="field"><label for="tarifa-horaria-peak">Consumo en punta (%)</label>
+<input name="peak" id="tarifa-horaria-peak" type="text" inputmode="decimal" autocomplete="off"
+ value="30" data-min="0" data-max="100"></div><div class="field"><label for="tarifa-horaria-flat">Consumo en llano (%)</label>
+<input name="flat" id="tarifa-horaria-flat" type="text" inputmode="decimal" autocomplete="off"
+ value="30" data-min="0" data-max="100"></div><div class="field"><label for="tarifa-horaria-peakPrice">Precio en punta (por kWh)</label>
+<input name="peakPrice" id="tarifa-horaria-peakPrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0,2" data-min="0" data-max="100"></div><div class="field"><label for="tarifa-horaria-flatPrice">Precio en llano (por kWh)</label>
+<input name="flatPrice" id="tarifa-horaria-flatPrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0,13" data-min="0" data-max="100"></div><div class="field"><label for="tarifa-horaria-valleyPrice">Precio en valle (por kWh)</label>
+<input name="valleyPrice" id="tarifa-horaria-valleyPrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0,08" data-min="0" data-max="100"></div><div class="field"><label for="tarifa-horaria-singlePrice">Precio único de la otra oferta (por kWh)</label>
+<input name="singlePrice" id="tarifa-horaria-singlePrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0,13" data-min="0" data-max="100"></div></div><p class="feedback" id="tarifa-horaria-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Coste mensual de energía</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Precio medio = punta % × precio punta + llano % × precio llano + valle % × precio valle. El valle es el resto hasta el 100 %. Ahorro = kWh × (precio único − precio medio).</p><p>En la tarifa doméstica española 2.0TD, la punta va de 10 a 14 y de 18 a 22 h en días laborables, el valle de 0 a 8 h y fines de semana. Compara solo el término de energía.</p><p><a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1066">Circular 3/2020 de la CNMC, periodos horarios de los peajes · BOE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Con 250 kWh, 30 % en punta a 0,20, 30 % en llano a 0,13 y 40 % en valle a 0,08, el precio medio es 0,131 y el mes cuesta 32,75 frente a 32,50 con precio único.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Cómo sé mi reparto por tramos?</h3><p>Tu distribuidora y muchas comercializadoras muestran el consumo por periodos en la factura o en su área de clientes con contador digital.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/coste-electricidad/">
+<strong>Coste de la electricidad</strong><span>Convierte los kWh consumidos en dinero con tu precio por kWh y el porcentaje de impuestos que aplica tu país.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/factura-luz/">
+<strong>Factura de la luz</strong><span>Estima tu factura con término de potencia, energía, impuesto eléctrico, contador e IVA, usando los precios de tu contrato.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/potencia-contratada/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#instalacion">Potencia e instalación</a></nav>
+<header class="tool-title"><h1>Calculadora de potencia contratada: cuántos kW necesito</h1><p>Suma los aparatos que funcionan a la vez y obtén la potencia orientativa para tu vivienda en pasos de 0,1 kW.</p></header>
+<div class="workbench">
+<form data-calculator="potencia-contratada" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="potencia-contratada-cooking">Placa de cocina (W)</label>
+<input name="cooking" id="potencia-contratada-cooking" type="text" inputmode="decimal" autocomplete="off"
+ value="2000" data-min="0" data-max="20000"></div><div class="field"><label for="potencia-contratada-oven">Horno (W)</label>
+<input name="oven" id="potencia-contratada-oven" type="text" inputmode="decimal" autocomplete="off"
+ value="0" data-min="0" data-max="20000"></div><div class="field"><label for="potencia-contratada-washing">Lavadora o lavavajillas (W)</label>
+<input name="washing" id="potencia-contratada-washing" type="text" inputmode="decimal" autocomplete="off"
+ value="2000" data-min="0" data-max="20000"></div><div class="field"><label for="potencia-contratada-climate">Aire acondicionado o calefacción (W)</label>
+<input name="climate" id="potencia-contratada-climate" type="text" inputmode="decimal" autocomplete="off"
+ value="1000" data-min="0" data-max="30000"></div><div class="field"><label for="potencia-contratada-water">Termo eléctrico (W)</label>
+<input name="water" id="potencia-contratada-water" type="text" inputmode="decimal" autocomplete="off"
+ value="0" data-min="0" data-max="20000"></div><div class="field"><label for="potencia-contratada-other">Frigorífico, luces y otros (W)</label>
+<input name="other" id="potencia-contratada-other" type="text" inputmode="decimal" autocomplete="off"
+ value="800" data-min="0" data-max="30000"></div><div class="field"><label for="potencia-contratada-margin">Margen de seguridad (%)</label>
+<input name="margin" id="potencia-contratada-margin" type="text" inputmode="decimal" autocomplete="off"
+ value="10" data-min="0" data-max="100"></div></div><p class="feedback" id="potencia-contratada-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Potencia = suma de vatios simultáneos × (1 + margen ÷ 100) ÷ 1.000. Se redondea hacia arriba a pasos de 0,1 kW para suministros en España de hasta 15 kW con contador que permita discriminación horaria y telegestión.</p><p>Incluye solo lo que funciona al mismo tiempo. Una placa de inducción gestiona su potencia y rara vez trabaja al máximo. El cambio de potencia lo tramita tu comercializadora.</p><p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-3212">Real Decreto 88/2026, contratación de potencia · BOE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Placa de 2.000 W, lavadora de 2.000 W, aire de 1.000 W y 800 W de otros aparatos suman 5,8 kW. Con un 10 % de margen son 6,38 kW y el valor orientativo es 6,4 kW.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Puedo contratar menos potencia para ahorrar?</h3><p>Sí, el término de potencia es fijo cada día. Si saltan los limitadores con frecuencia, reparte el uso de los aparatos más potentes.</p><h3>¿Qué indica «No aplicable»?</h3><p>Que la carga introducida es cero o supera 15 kW. Comprueba el máximo admitido en tu instalación antes de solicitar un cambio.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/amperios-vatios/">
+<strong>Amperios a vatios</strong><span>Convierte entre amperios y vatios en monofásico o trifásico con la tensión y el factor de potencia que elijas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/coste-electricidad/">
+<strong>Coste de la electricidad</strong><span>Convierte los kWh consumidos en dinero con tu precio por kWh y el porcentaje de impuestos que aplica tu país.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/amperios-vatios/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#instalacion">Potencia e instalación</a></nav>
+<header class="tool-title"><h1>Conversor de amperios a vatios y de vatios a amperios</h1><p>Convierte entre amperios y vatios en monofásico o trifásico con la tensión y el factor de potencia que elijas.</p></header>
+<div class="workbench">
+<form data-calculator="amperios-vatios" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="amperios-vatios-direction">Conversión</label><select name="direction" id="amperios-vatios-direction"><option value="aw">Amperios a vatios</option><option value="wa">Vatios a amperios</option></select></div><div class="field"><label for="amperios-vatios-value">Valor a convertir (A o W)</label>
+<input name="value" id="amperios-vatios-value" type="text" inputmode="decimal" autocomplete="off"
+ value="16" data-min="0" data-max="10000000"></div><div class="field"><label for="amperios-vatios-phase">Tipo de suministro</label><select name="phase" id="amperios-vatios-phase"><option value="mono">Monofásico</option><option value="tri">Trifásico</option></select></div><div class="field"><label for="amperios-vatios-voltage">Tensión (V)</label>
+<input name="voltage" id="amperios-vatios-voltage" type="text" inputmode="decimal" autocomplete="off"
+ value="230" data-min="1" data-max="100000"></div><div class="field"><label for="amperios-vatios-pf">Factor de potencia (cos φ)</label>
+<input name="pf" id="amperios-vatios-pf" type="text" inputmode="decimal" autocomplete="off"
+ value="1" data-min="0.01" data-max="1"></div></div><p class="feedback" id="amperios-vatios-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Monofásico: P = V × I × cos φ. Trifásico: P = √3 × V × I × cos φ, con la tensión entre fases (400 V en la red española).</p><p>Para resistencias, cos φ vale 1. Motores y compresores suelen trabajar entre 0,8 y 0,95. Comprueba la sección de cables y protecciones con un profesional.</p><p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099">Reglamento electrotécnico para baja tensión · BOE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>16 A en monofásico a 230 V con cos φ = 1 equivalen a 3.680 W. En trifásico a 400 V, 16 A dan unos 11.085 W.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Qué tensión pongo en Latinoamérica?</h3><p>Usa la tensión de tu red, por ejemplo 127 V en México o 220 V en varios países de Sudamérica.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/potencia-contratada/">
+<strong>Potencia contratada</strong><span>Suma los aparatos que funcionan a la vez y obtén la potencia orientativa para tu vivienda en pasos de 0,1 kW.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/coste-electricidad/">
+<strong>Coste de la electricidad</strong><span>Convierte los kWh consumidos en dinero con tu precio por kWh y el porcentaje de impuestos que aplica tu país.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/consumo-aire-acondicionado/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de consumo de aire acondicionado</h1><p>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</p></header>
+<div class="workbench">
+<form data-calculator="consumo-aire-acondicionado" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="consumo-aire-acondicionado-currency">Moneda de todos los importes</label><select name="currency" id="consumo-aire-acondicionado-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="consumo-aire-acondicionado-capacity">Capacidad de refrigeración (kW)</label>
+<input name="capacity" id="consumo-aire-acondicionado-capacity" type="text" inputmode="decimal" autocomplete="off"
+ value="3,5" data-min="0.1" data-max="100"></div><div class="field"><label for="consumo-aire-acondicionado-eer">Eficiencia nominal EER (W/W)</label>
+<input name="eer" id="consumo-aire-acondicionado-eer" type="text" inputmode="decimal" autocomplete="off"
+ value="4" data-min="0.5" data-max="15"></div><div class="field"><label for="consumo-aire-acondicionado-hours">Horas de uso al día</label>
+<input name="hours" id="consumo-aire-acondicionado-hours" type="text" inputmode="decimal" autocomplete="off"
+ value="6" data-min="0" data-max="24"></div><div class="field"><label for="consumo-aire-acondicionado-days">Días de uso en la temporada</label>
+<input name="days" id="consumo-aire-acondicionado-days" type="text" inputmode="decimal" autocomplete="off"
+ value="90" data-min="0" data-max="366"></div><div class="field"><label for="consumo-aire-acondicionado-load">Tiempo trabajando a plena carga (%)</label>
+<input name="load" id="consumo-aire-acondicionado-load" type="text" inputmode="decimal" autocomplete="off"
+ value="60" data-min="0" data-max="100"></div><div class="field"><label for="consumo-aire-acondicionado-price">Precio del kWh con impuestos</label>
+<input name="price" id="consumo-aire-acondicionado-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div></div><p class="feedback" id="consumo-aire-acondicionado-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Potencia eléctrica = capacidad ÷ EER. Consumo = potencia eléctrica × horas × días × carga ÷ 100. Coste = consumo × precio del kWh.</p><p>Usa el EER nominal en W/W de la ficha técnica, o divide la capacidad frigorífica entre la potencia eléctrica nominal. El factor de carga aproxima el uso a potencia parcial. Frigorías/h ÷ 860 ≈ kW.</p><p><a href="https://energy-efficient-products.ec.europa.eu/index_es">Base de datos europea de etiquetado energético (EPREL)</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Un equipo de 3,5 kW con EER 4 absorbe 0,875 kW. Con 6 h diarias durante 90 días y un 60 % de carga consume 283,5 kWh, unos 42,53 a 0,15 por kWh.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Cuántas frigorías son 3,5 kW?</h3><p>Unas 3.010 frigorías por hora. Un kilovatio equivale a 859,845 frigorías por hora.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/lavadora-secadora/">
+<strong>Consumo de lavadora y secadora</strong><span>Calcula cuánto cuestan al año tus coladas y cuánto añade la secadora según la energía por ciclo de cada aparato.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/calefaccion-electrica/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de consumo de calefacción eléctrica</h1><p>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</p></header>
+<div class="workbench">
+<form data-calculator="calefaccion-electrica" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="calefaccion-electrica-currency">Moneda de todos los importes</label><select name="currency" id="calefaccion-electrica-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="calefaccion-electrica-watts">Potencia del emisor (W)</label>
+<input name="watts" id="calefaccion-electrica-watts" type="text" inputmode="decimal" autocomplete="off"
+ value="2000" data-min="0" data-max="100000"></div><div class="field"><label for="calefaccion-electrica-hours">Horas encendido al día</label>
+<input name="hours" id="calefaccion-electrica-hours" type="text" inputmode="decimal" autocomplete="off"
+ value="5" data-min="0" data-max="24"></div><div class="field"><label for="calefaccion-electrica-days">Días de calefacción al año</label>
+<input name="days" id="calefaccion-electrica-days" type="text" inputmode="decimal" autocomplete="off"
+ value="120" data-min="0" data-max="366"></div><div class="field"><label for="calefaccion-electrica-load">Tiempo con la resistencia activa (%)</label>
+<input name="load" id="calefaccion-electrica-load" type="text" inputmode="decimal" autocomplete="off"
+ value="50" data-min="0" data-max="100"></div><div class="field"><label for="calefaccion-electrica-cop">Rendimiento estacional de la bomba de calor (SCOP)</label>
+<input name="cop" id="calefaccion-electrica-cop" type="text" inputmode="decimal" autocomplete="off"
+ value="3,5" data-min="1" data-max="10"></div><div class="field"><label for="calefaccion-electrica-price">Precio del kWh con impuestos</label>
+<input name="price" id="calefaccion-electrica-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div></div><p class="feedback" id="calefaccion-electrica-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Coste de la temporada</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Calor = potencia × horas × días × carga ÷ 100 ÷ 1.000. Una resistencia convierte 1 kWh eléctrico en 1 kWh de calor. Una bomba de calor necesita calor ÷ SCOP.</p><p>El termostato apaga la resistencia al alcanzar la temperatura, por eso se usa un porcentaje de tiempo activo. El aislamiento y la zona climática cambian mucho la demanda.</p><p><a href="https://www.idae.es/ahorra-energia">Consejos de ahorro de energía · IDAE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Un radiador de 2.000 W, 5 h al día durante 120 días con la resistencia activa la mitad del tiempo entrega 600 kWh. A 0,15 cuesta 90. Una bomba de calor con SCOP 3,5 costaría unos 25,71.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Los emisores de bajo consumo gastan menos?</h3><p>Para el mismo calor, todos los emisores de resistencia consumen la misma energía. Solo una bomba de calor obtiene más calor por cada kWh.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/lavadora-secadora/">
+<strong>Consumo de lavadora y secadora</strong><span>Calcula cuánto cuestan al año tus coladas y cuánto añade la secadora según la energía por ciclo de cada aparato.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/consumo-termo-electrico/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de consumo de termo eléctrico</h1><p>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</p></header>
+<div class="workbench">
+<form data-calculator="consumo-termo-electrico" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="consumo-termo-electrico-currency">Moneda de todos los importes</label><select name="currency" id="consumo-termo-electrico-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="consumo-termo-electrico-litres">Agua caliente al día (L)</label>
+<input name="litres" id="consumo-termo-electrico-litres" type="text" inputmode="decimal" autocomplete="off"
+ value="100" data-min="0" data-max="5000"></div><div class="field"><label for="consumo-termo-electrico-cold">Temperatura del agua de red (°C)</label>
+<input name="cold" id="consumo-termo-electrico-cold" type="text" inputmode="decimal" autocomplete="off"
+ value="15" data-min="0" data-max="40"></div><div class="field"><label for="consumo-termo-electrico-setpoint">Temperatura del termo (°C)</label>
+<input name="setpoint" id="consumo-termo-electrico-setpoint" type="text" inputmode="decimal" autocomplete="off"
+ value="60" data-min="1" data-max="90"></div><div class="field"><label for="consumo-termo-electrico-efficiency">Rendimiento del calentamiento (%)</label>
+<input name="efficiency" id="consumo-termo-electrico-efficiency" type="text" inputmode="decimal" autocomplete="off"
+ value="95" data-min="1" data-max="100"></div><div class="field"><label for="consumo-termo-electrico-standby">Pérdidas en reposo (kWh cada 24 h)</label>
+<input name="standby" id="consumo-termo-electrico-standby" type="text" inputmode="decimal" autocomplete="off"
+ value="1" data-min="0" data-max="20"></div><div class="field"><label for="consumo-termo-electrico-price">Precio del kWh con impuestos</label>
+<input name="price" id="consumo-termo-electrico-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div></div><p class="feedback" id="consumo-termo-electrico-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Coste anual por concepto</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Calentamiento (kWh/día) = litros × (T termo − T red) × 4,186 ÷ 3.600 ÷ rendimiento. Se suman las pérdidas diarias en reposo de la ficha del aparato.</p><p>El CTE toma como referencia 28 L por persona y día a 60 °C. Bajar la consigna reduce pérdidas, sin bajar de la temperatura que recomiende el fabricante por higiene.</p><p><a href="https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf">Código Técnico de la Edificación, DB-HE · Ministerio de Vivienda</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>100 L diarios calentados de 15 a 60 °C requieren 5,23 kWh. Con un 95 % de rendimiento y 1 kWh de pérdidas son 6,51 kWh al día, unos 356,31 al año a 0,15 por kWh.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Dónde encuentro las pérdidas en reposo?</h3><p>En la ficha de producto del termo o en EPREL. Los depósitos con mejor aislamiento pierden menos energía.</p><h3>¿Compensa un termo con horario nocturno?</h3><p>Si tu tarifa tiene valle barato, programar el calentamiento en ese tramo reduce el coste. Prueba la calculadora de tarifa con tramos.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/lavadora-secadora/">
+<strong>Consumo de lavadora y secadora</strong><span>Calcula cuánto cuestan al año tus coladas y cuánto añade la secadora según la energía por ciclo de cada aparato.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/lavadora-secadora/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de consumo de lavadora y secadora</h1><p>Calcula cuánto cuestan al año tus coladas y cuánto añade la secadora según la energía por ciclo de cada aparato.</p></header>
+<div class="workbench">
+<form data-calculator="lavadora-secadora" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="lavadora-secadora-currency">Moneda de todos los importes</label><select name="currency" id="lavadora-secadora-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="lavadora-secadora-washKwh">Lavadora: energía por ciclo (kWh)</label>
+<input name="washKwh" id="lavadora-secadora-washKwh" type="text" inputmode="decimal" autocomplete="off"
+ value="0,7" data-min="0" data-max="10"></div><div class="field"><label for="lavadora-secadora-dryKwh">Secadora: energía por ciclo (kWh)</label>
+<input name="dryKwh" id="lavadora-secadora-dryKwh" type="text" inputmode="decimal" autocomplete="off"
+ value="2" data-min="0" data-max="20"></div><div class="field"><label for="lavadora-secadora-cycles">Lavados por semana</label>
+<input name="cycles" id="lavadora-secadora-cycles" type="text" inputmode="decimal" autocomplete="off"
+ value="4" data-min="0" data-max="50"></div><div class="field"><label for="lavadora-secadora-dryShare">Lavados que pasan por la secadora (%)</label>
+<input name="dryShare" id="lavadora-secadora-dryShare" type="text" inputmode="decimal" autocomplete="off"
+ value="50" data-min="0" data-max="100"></div><div class="field"><label for="lavadora-secadora-price">Precio del kWh con impuestos</label>
+<input name="price" id="lavadora-secadora-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div></div><p class="feedback" id="lavadora-secadora-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Coste anual por aparato</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Ciclos al año = lavados por semana × 52. Coste lavadora = ciclos × kWh por ciclo × precio. Coste secadora = ciclos × porcentaje secado × kWh por ciclo × precio.</p><p>La etiqueta de la lavadora indica kWh cada 100 ciclos del programa eco 40-60: divide entre 100. Las secadoras de bomba de calor suelen gastar bastante menos que las de resistencia.</p><p><a href="https://energy-efficient-products.ec.europa.eu/index_es">Base de datos europea de etiquetado energético (EPREL)</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Con 4 lavados semanales a 0,7 kWh se consumen 145,6 kWh al año. Si la mitad pasa por una secadora de 2 kWh se añaden 208 kWh. A 0,15 el total es 53,04 al año.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Lavar en frío ahorra?</h3><p>Sí. La mayor parte de la energía de un lavado se usa para calentar el agua. Si tu programa indica sus kWh, introduce ese valor por ciclo.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/consumo-horno/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de consumo del horno eléctrico</h1><p>Calcula cuánto cuesta cada horneado y el gasto anual del horno según su potencia y el tiempo de uso.</p></header>
+<div class="workbench">
+<form data-calculator="consumo-horno" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="consumo-horno-currency">Moneda de todos los importes</label><select name="currency" id="consumo-horno-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="consumo-horno-watts">Potencia del horno (W)</label>
+<input name="watts" id="consumo-horno-watts" type="text" inputmode="decimal" autocomplete="off"
+ value="2500" data-min="0" data-max="20000"></div><div class="field"><label for="consumo-horno-minutes">Minutos por uso</label>
+<input name="minutes" id="consumo-horno-minutes" type="text" inputmode="decimal" autocomplete="off"
+ value="60" data-min="0" data-max="1440"></div><div class="field"><label for="consumo-horno-duty">Tiempo con la resistencia activa (%)</label>
+<input name="duty" id="consumo-horno-duty" type="text" inputmode="decimal" autocomplete="off"
+ value="60" data-min="0" data-max="100"></div><div class="field"><label for="consumo-horno-uses">Usos por semana</label>
+<input name="uses" id="consumo-horno-uses" type="text" inputmode="decimal" autocomplete="off"
+ value="2" data-min="0" data-max="100"></div><div class="field"><label for="consumo-horno-price">Precio del kWh con impuestos</label>
+<input name="price" id="consumo-horno-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div></div><p class="feedback" id="consumo-horno-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Energía por uso = potencia ÷ 1.000 × minutos ÷ 60 × resistencia activa ÷ 100. Consumo anual = energía por uso × usos semanales × 52.</p><p>Tras el precalentamiento, el termostato alterna encendido y apagado. Aprovechar el calor residual y evitar abrir la puerta reduce el consumo.</p><p><a href="https://www.idae.es/ahorra-energia">Consejos de ahorro de energía · IDAE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Un horno de 2.500 W durante 60 minutos con la resistencia activa el 60 % del tiempo consume 1,5 kWh por uso. A 0,15 son unos 0,22 por horneado y 23,40 al año con dos usos semanales.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿El horno con ventilador gasta más?</h3><p>El ventilador consume poco y reparte mejor el calor, lo que puede permitir menos temperatura o tiempo.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/renovar-frigorifico/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de ahorro al cambiar de frigorífico</h1><p>Compara el consumo de tu frigorífico actual con uno nuevo y calcula en cuántos años recuperas la compra.</p></header>
+<div class="workbench">
+<form data-calculator="renovar-frigorifico" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="renovar-frigorifico-currency">Moneda de todos los importes</label><select name="currency" id="renovar-frigorifico-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="renovar-frigorifico-oldKwh">Consumo del frigorífico actual (kWh/año)</label>
+<input name="oldKwh" id="renovar-frigorifico-oldKwh" type="text" inputmode="decimal" autocomplete="off"
+ value="450" data-min="0" data-max="10000"></div><div class="field"><label for="renovar-frigorifico-newKwh">Consumo del modelo nuevo (kWh/año)</label>
+<input name="newKwh" id="renovar-frigorifico-newKwh" type="text" inputmode="decimal" autocomplete="off"
+ value="150" data-min="0" data-max="10000"></div><div class="field"><label for="renovar-frigorifico-price">Precio del kWh con impuestos</label>
+<input name="price" id="renovar-frigorifico-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div><div class="field"><label for="renovar-frigorifico-cost">Precio del frigorífico nuevo</label>
+<input name="cost" id="renovar-frigorifico-cost" type="text" inputmode="decimal" autocomplete="off"
+ value="600" data-min="0" data-max="1000000000"></div></div><p class="feedback" id="renovar-frigorifico-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Coste anual de electricidad</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Ahorro anual = (kWh/año actual − kWh/año nuevo) × precio. Años de recuperación = precio del nuevo ÷ ahorro anual.</p><p>El consumo anual figura en la etiqueta energética y en EPREL. Para medir el actual, usa un medidor de enchufe durante una semana y multiplica por 52.</p><p><a href="https://energy-efficient-products.ec.europa.eu/index_es">Base de datos europea de etiquetado energético (EPREL)</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Pasar de 450 a 150 kWh al año ahorra 300 kWh. A 0,15 son 45 al año, así que un frigorífico de 600 se recupera en 13,3 años.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Y si el nuevo consume más?</h3><p>El ahorro sale negativo y la recuperación aparece como no aplicable. Compara modelos de capacidad similar.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/ahorro-bombillas-led/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de ahorro con bombillas LED</h1><p>Calcula lo que ahorras al cambiar bombillas incandescentes o halógenas por LED y cuándo recuperas la inversión.</p></header>
+<div class="workbench">
+<form data-calculator="ahorro-bombillas-led" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="ahorro-bombillas-led-currency">Moneda de todos los importes</label><select name="currency" id="ahorro-bombillas-led-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="ahorro-bombillas-led-count">Número de bombillas</label>
+<input name="count" id="ahorro-bombillas-led-count" type="text" inputmode="numeric" autocomplete="off"
+ value="10" data-min="1" data-max="10000"></div><div class="field"><label for="ahorro-bombillas-led-oldW">Potencia de cada bombilla actual (W)</label>
+<input name="oldW" id="ahorro-bombillas-led-oldW" type="text" inputmode="decimal" autocomplete="off"
+ value="60" data-min="0" data-max="2000"></div><div class="field"><label for="ahorro-bombillas-led-ledW">Potencia de cada LED (W)</label>
+<input name="ledW" id="ahorro-bombillas-led-ledW" type="text" inputmode="decimal" autocomplete="off"
+ value="8" data-min="0" data-max="2000"></div><div class="field"><label for="ahorro-bombillas-led-hours">Horas encendidas al día</label>
+<input name="hours" id="ahorro-bombillas-led-hours" type="text" inputmode="decimal" autocomplete="off"
+ value="4" data-min="0" data-max="24"></div><div class="field"><label for="ahorro-bombillas-led-price">Precio del kWh con impuestos</label>
+<input name="price" id="ahorro-bombillas-led-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div><div class="field"><label for="ahorro-bombillas-led-ledCost">Precio de cada LED</label>
+<input name="ledCost" id="ahorro-bombillas-led-ledCost" type="text" inputmode="decimal" autocomplete="off"
+ value="3" data-min="0" data-max="1000000000"></div></div><p class="feedback" id="ahorro-bombillas-led-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Coste anual de iluminación</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Energía anual = bombillas × vatios × horas × 365 ÷ 1.000. Ahorro = (energía actual − energía LED) × precio. Recuperación = inversión ÷ ahorro anual.</p><p>Compara bombillas con un flujo luminoso similar, en lúmenes. Una LED de 8 a 9 W suele sustituir a una incandescente de 60 W.</p><p><a href="https://www.idae.es/ahorra-energia">Consejos de ahorro de energía · IDAE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>10 bombillas de 60 W, 4 horas al día, gastan 876 kWh al año. Con LED de 8 W bajan a 116,8 kWh. A 0,15 el ahorro es 113,88 y 30 de inversión se recuperan en 0,26 años.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Cómo comparo la luz de cada bombilla?</h3><p>Mira los lúmenes del envase. Una incandescente de 60 W da unos 700 a 800 lúmenes.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/consumo-modo-espera/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#hogar">Climatización y electrodomésticos</a></nav>
+<header class="tool-title"><h1>Calculadora de consumo en modo espera (standby)</h1><p>Descubre cuánto gastan al año los aparatos que se quedan en espera con el piloto encendido.</p></header>
+<div class="workbench">
+<form data-calculator="consumo-modo-espera" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="consumo-modo-espera-currency">Moneda de todos los importes</label><select name="currency" id="consumo-modo-espera-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="consumo-modo-espera-devices">Aparatos en espera</label>
+<input name="devices" id="consumo-modo-espera-devices" type="text" inputmode="numeric" autocomplete="off"
+ value="8" data-min="0" data-max="1000"></div><div class="field"><label for="consumo-modo-espera-watts">Consumo medio en espera de cada uno (W)</label>
+<input name="watts" id="consumo-modo-espera-watts" type="text" inputmode="decimal" autocomplete="off"
+ value="2" data-min="0" data-max="500"></div><div class="field"><label for="consumo-modo-espera-hours">Horas en espera al día</label>
+<input name="hours" id="consumo-modo-espera-hours" type="text" inputmode="decimal" autocomplete="off"
+ value="20" data-min="0" data-max="24"></div><div class="field"><label for="consumo-modo-espera-price">Precio del kWh con impuestos</label>
+<input name="price" id="consumo-modo-espera-price" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div></div><p class="feedback" id="consumo-modo-espera-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Consumo anual = aparatos × vatios en espera × horas × 365 ÷ 1.000.</p><p>La normativa europea de ecodiseño limita el consumo en espera de los aparatos nuevos. Equipos antiguos, descodificadores y cargadores pueden superar esos valores.</p><p><a href="https://www.idae.es/ahorra-energia">Consejos de ahorro de energía · IDAE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>8 aparatos que gastan 2 W cada uno durante 20 h diarias consumen 116,8 kWh al año, unos 17,52 a 0,15 por kWh.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Cómo lo evito?</h3><p>Apaga con una regleta con interruptor los equipos que no necesitan seguir conectados, como televisión, consola o altavoces.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/consumo-aire-acondicionado/">
+<strong>Consumo de aire acondicionado</strong><span>Calcula el gasto de tu aire acondicionado por hora y por temporada a partir de su capacidad y su eficiencia.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/calefaccion-electrica/">
+<strong>Consumo de calefacción eléctrica</strong><span>Calcula el gasto de radiadores, acumuladores o estufas eléctricas y compáralo con una bomba de calor.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-termo-electrico/">
+<strong>Consumo de termo eléctrico</strong><span>Estima los kWh y el coste de calentar el agua caliente de casa, con las pérdidas del depósito incluidas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/numero-placas-solares/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#solar">Energía solar</a></nav>
+<header class="tool-title"><h1>Calculadora de placas solares: cuántas necesito</h1><p>Calcula cuántas placas necesitas para cubrir una parte de tu consumo anual con la irradiación de tu ubicación.</p></header>
+<div class="workbench">
+<form data-calculator="numero-placas-solares" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="numero-placas-solares-consumption">Consumo eléctrico anual (kWh)</label>
+<input name="consumption" id="numero-placas-solares-consumption" type="text" inputmode="decimal" autocomplete="off"
+ value="3500" data-min="1" data-max="10000000"></div><div class="field"><label for="numero-placas-solares-coverage">Producción objetivo respecto al consumo anual (%)</label>
+<input name="coverage" id="numero-placas-solares-coverage" type="text" inputmode="decimal" autocomplete="off"
+ value="80" data-min="1" data-max="200"></div><div class="field"><label for="numero-placas-solares-panelWp">Potencia de cada placa (Wp)</label>
+<input name="panelWp" id="numero-placas-solares-panelWp" type="text" inputmode="decimal" autocomplete="off"
+ value="450" data-min="50" data-max="1000"></div><div class="field"><label for="numero-placas-solares-irradiation">Irradiación anual en el plano de las placas (kWh/m²)</label>
+<input name="irradiation" id="numero-placas-solares-irradiation" type="text" inputmode="decimal" autocomplete="off"
+ value="1800" data-min="300" data-max="3000"></div><div class="field"><label for="numero-placas-solares-losses">Pérdidas del sistema (%)</label>
+<input name="losses" id="numero-placas-solares-losses" type="text" inputmode="decimal" autocomplete="off"
+ value="14" data-min="0" data-max="80"></div><div class="field"><label for="numero-placas-solares-area">Superficie de cada placa (m²)</label>
+<input name="area" id="numero-placas-solares-area" type="text" inputmode="decimal" autocomplete="off"
+ value="2" data-min="0.1" data-max="10"></div></div><p class="feedback" id="numero-placas-solares-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Producción específica (kWh/kWp) = irradiación × (1 − pérdidas). Potencia necesaria = consumo × cobertura ÷ producción específica. Placas = potencia ÷ potencia de cada placa, redondeado hacia arriba.</p><p>En PVGIS utiliza la irradiación sobre el plano de las placas. Si partes de la producción que ya calculó PVGIS, úsala en la calculadora de amortización. Esta estimación anual no determina cuánto consumirás directamente ni cuánto excedente tendrás.</p><p><a href="https://re.jrc.ec.europa.eu/pvg_tools/es/">PVGIS, producción fotovoltaica · Comisión Europea</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Para cubrir el 80 % de 3.500 kWh (2.800 kWh) con 1.800 kWh/m² y 14 % de pérdidas, cada kWp produce 1.548 kWh. Hacen falta 1,81 kWp: 5 placas de 450 Wp.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Cuánta irradiación hay en España?</h3><p>Varía con la provincia, la inclinación y la orientación. Consulta tu punto exacto en PVGIS en lugar de usar una media nacional.</p><h3>¿Sustituye a un estudio de instalador?</h3><p>No. Es una primera estimación. Sombras, estructura, tejado y legalización requieren un profesional cualificado.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/amortizacion-placas-solares/">
+<strong>Amortización de placas solares</strong><span>Calcula en cuántos años recuperas una instalación de autoconsumo y el beneficio a lo largo de su vida útil.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/baterias-solares/">
+<strong>Capacidad de baterías solares</strong><span>Calcula la capacidad nominal de batería en kWh y amperios hora para cubrir tu consumo nocturno.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/amortizacion-placas-solares/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#solar">Energía solar</a></nav>
+<header class="tool-title"><h1>Calculadora de amortización y rentabilidad de placas solares</h1><p>Calcula en cuántos años recuperas una instalación de autoconsumo y el beneficio a lo largo de su vida útil.</p></header>
+<div class="workbench">
+<form data-calculator="amortizacion-placas-solares" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="amortizacion-placas-solares-currency">Moneda de todos los importes</label><select name="currency" id="amortizacion-placas-solares-currency"><option value="EUR">EUR · Euro</option><option value="MXN">MXN · Peso mexicano</option><option value="COP">COP · Peso colombiano</option><option value="ARS">ARS · Peso argentino</option><option value="CLP">CLP · Peso chileno</option><option value="PEN">PEN · Sol peruano</option><option value="UYU">UYU · Peso uruguayo</option><option value="USD">USD · Dólar estadounidense</option><option value="BOB">BOB · Boliviano</option><option value="CRC">CRC · Colón costarricense</option><option value="DOP">DOP · Peso dominicano</option><option value="GTQ">GTQ · Quetzal</option><option value="HNL">HNL · Lempira</option><option value="NIO">NIO · Córdoba</option><option value="PYG">PYG · Guaraní</option><option value="VES">VES · Bolívar</option><option value="PAB">PAB · Balboa</option></select></div><div class="field"><label for="amortizacion-placas-solares-investment">Coste de la instalación</label>
+<input name="investment" id="amortizacion-placas-solares-investment" type="text" inputmode="decimal" autocomplete="off"
+ value="5000" data-min="0" data-max="1000000000"></div><div class="field"><label for="amortizacion-placas-solares-subsidy">Subvenciones o deducciones</label>
+<input name="subsidy" id="amortizacion-placas-solares-subsidy" type="text" inputmode="decimal" autocomplete="off"
+ value="0" data-min="0" data-max="1000000000"></div><div class="field"><label for="amortizacion-placas-solares-production">Producción anual (kWh)</label>
+<input name="production" id="amortizacion-placas-solares-production" type="text" inputmode="decimal" autocomplete="off"
+ value="4000" data-min="0" data-max="10000000"></div><div class="field"><label for="amortizacion-placas-solares-self">Energía autoconsumida (%)</label>
+<input name="self" id="amortizacion-placas-solares-self" type="text" inputmode="decimal" autocomplete="off"
+ value="50" data-min="0" data-max="100"></div><div class="field"><label for="amortizacion-placas-solares-buyPrice">Precio del kWh que dejas de comprar</label>
+<input name="buyPrice" id="amortizacion-placas-solares-buyPrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0,15" data-min="0" data-max="100"></div><div class="field"><label for="amortizacion-placas-solares-surplusPrice">Compensación por kWh excedente</label>
+<input name="surplusPrice" id="amortizacion-placas-solares-surplusPrice" type="text" inputmode="decimal" autocomplete="off"
+ value="0,05" data-min="0" data-max="100"></div><div class="field"><label for="amortizacion-placas-solares-maintenance">Mantenimiento anual</label>
+<input name="maintenance" id="amortizacion-placas-solares-maintenance" type="text" inputmode="decimal" autocomplete="off"
+ value="50" data-min="0" data-max="1000000000"></div><div class="field"><label for="amortizacion-placas-solares-degradation">Pérdida de producción anual (%)</label>
+<input name="degradation" id="amortizacion-placas-solares-degradation" type="text" inputmode="decimal" autocomplete="off"
+ value="0,5" data-min="0" data-max="10"></div><div class="field"><label for="amortizacion-placas-solares-years">Vida útil (años)</label>
+<input name="years" id="amortizacion-placas-solares-years" type="text" inputmode="numeric" autocomplete="off"
+ value="25" data-min="1" data-max="50"></div></div><p class="feedback" id="amortizacion-placas-solares-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl><div class="chart"><h3>Inversión frente a ahorro</h3><ul></ul></div></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Ahorro del año n = producción × (1 − degradación)^(n−1) × (autoconsumo × precio de compra + excedente × compensación) − mantenimiento. La amortización llega cuando el ahorro acumulado iguala la inversión neta.</p><p>Los precios se mantienen constantes y no se descuenta la inflación. Usa la producción estimada con PVGIS y un precio efectivo del excedente que refleje lo que realmente te abonan. La compensación simplificada española tiene un límite por periodo de facturación que este cálculo anual no simula.</p><p><a href="https://www.idae.es/publicaciones/guia-profesional-de-tramitacion-del-autoconsumo">Guía profesional de tramitación del autoconsumo · IDAE</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>4.000 kWh con 50 % de autoconsumo a 0,15 y excedentes a 0,05 ahorran 400 el primer año, menos 50 de mantenimiento: 350. Con un 0,5 % de pérdida anual de producción, una inversión de 5.000 se recupera en unos 14,9 años.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Qué porcentaje de autoconsumo es realista?</h3><p>Depende de cuánto consumes de día. Desplazar lavadora, termo o climatización a las horas de sol lo aumenta; una batería también.</p><h3>¿Incluye ayudas fiscales?</h3><p>Introduce en subvenciones el importe que tengas confirmado. Las ayudas y deducciones cambian por convocatoria y comunidad.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/numero-placas-solares/">
+<strong>Número de placas solares</strong><span>Calcula cuántas placas necesitas para cubrir una parte de tu consumo anual con la irradiación de tu ubicación.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/baterias-solares/">
+<strong>Capacidad de baterías solares</strong><span>Calcula la capacidad nominal de batería en kWh y amperios hora para cubrir tu consumo nocturno.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/calculadoras/baterias-solares/" hidden><div class="shell tool-page">
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#/">Inicio</a><span aria-hidden="true">/</span>
+<a href="#/#solar">Energía solar</a></nav>
+<header class="tool-title"><h1>Calculadora de capacidad de baterías solares</h1><p>Calcula la capacidad nominal de batería en kWh y amperios hora para cubrir tu consumo nocturno.</p></header>
+<div class="workbench">
+<form data-calculator="baterias-solares" method="dialog" novalidate><h2>Tus datos</h2>
+<div class="fields"><div class="field"><label for="baterias-solares-night">Consumo a cubrir cada día con batería (kWh)</label>
+<input name="night" id="baterias-solares-night" type="text" inputmode="decimal" autocomplete="off"
+ value="5" data-min="0.1" data-max="1000"></div><div class="field"><label for="baterias-solares-days">Días de autonomía</label>
+<input name="days" id="baterias-solares-days" type="text" inputmode="decimal" autocomplete="off"
+ value="1" data-min="0.1" data-max="30"></div><div class="field"><label for="baterias-solares-dod">Profundidad de descarga admitida (%)</label>
+<input name="dod" id="baterias-solares-dod" type="text" inputmode="decimal" autocomplete="off"
+ value="90" data-min="1" data-max="100"></div><div class="field"><label for="baterias-solares-efficiency">Rendimiento desde la batería hasta los consumos (%)</label>
+<input name="efficiency" id="baterias-solares-efficiency" type="text" inputmode="decimal" autocomplete="off"
+ value="95" data-min="1" data-max="100"></div><div class="field"><label for="baterias-solares-voltage">Tensión del banco de baterías (V)</label>
+<input name="voltage" id="baterias-solares-voltage" type="text" inputmode="decimal" autocomplete="off"
+ value="48" data-min="1" data-max="1000"></div></div><p class="feedback" id="baterias-solares-feedback" role="alert"></p>
+<button class="button" type="submit" disabled>Calcular</button></form>
+<section class="result" aria-live="polite"><h2>Resultado</h2>
+<p class="result-placeholder">Completa los datos y pulsa Calcular.</p>
+<div class="result-content" hidden><p class="result-label"></p><p class="result-value"></p><dl></dl></div></section></div>
+<noscript><p>Activa JavaScript para calcular. La fórmula y el ejemplo siguen disponibles en esta página.</p></noscript>
+<div class="guidance"><section><h2>Cómo se calcula</h2><p>Energía entregada = consumo diario × días. Energía extraída de la batería = energía entregada ÷ rendimiento. Capacidad nominal = energía extraída ÷ profundidad de descarga. Ah = kWh nominales × 1.000 ÷ tensión.</p><p>Las baterías de litio admiten descargas profundas; las de plomo suelen limitarse al 50 %. Incluye aquí las pérdidas de descarga e inversor. Para estimar la generación necesaria para recargar la batería, considera además las pérdidas de carga.</p><p><a href="https://re.jrc.ec.europa.eu/pvg_tools/es/">PVGIS, producción fotovoltaica · Comisión Europea</a></p></section>
+<section><h2>Ejemplo práctico</h2><p>Para 5 kWh nocturnos con 95 % de eficiencia hacen falta extraer 5,26 kWh de la batería. Con un 90 % de descarga, la batería nominal es de 5,85 kWh, unos 122 Ah a 48 V.</p></section>
+<section><h2>Preguntas frecuentes</h2><h3>¿Una batería me deja sin factura?</h3><p>No necesariamente. En invierno la producción baja y la potencia contratada sigue facturándose. Consulta el dimensionamiento con un instalador.</p></section>
+<section><h2>Limitaciones</h2><p>Resultado orientativo con los datos que introduces. No sustituye una factura, una medición real ni el dimensionamiento de un profesional cualificado.</p></section></div>
+<section class="related"><h2>Calculadoras relacionadas</h2><div class="cards"><a class="card" href="#/calculadoras/numero-placas-solares/">
+<strong>Número de placas solares</strong><span>Calcula cuántas placas necesitas para cubrir una parte de tu consumo anual con la irradiación de tu ubicación.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/amortizacion-placas-solares/">
+<strong>Amortización de placas solares</strong><span>Calcula en cuántos años recuperas una instalación de autoconsumo y el beneficio a lo largo de su vida útil.</span><span class="arrow" aria-hidden="true">↗</span></a><a class="card" href="#/calculadoras/consumo-electrico-kwh/">
+<strong>Consumo eléctrico en kWh</strong><span>Pasa los vatios de cualquier aparato a kWh por día, mes y año según las horas que lo usas.</span><span class="arrow" aria-hidden="true">↗</span></a></div></section></div></div><div data-preview-route="/contacto/" hidden><article class="shell article"><h1>Contacto</h1><p>El canal de contacto de EnergiCalc está pendiente de apertura. Si detectas un error, conserva la dirección de la calculadora, los datos introducidos y el resultado obtenido para comunicarlo cuando el canal esté disponible.</p></article></div><div data-preview-route="/metodologia/" hidden><article class="shell article"><h1>Metodología y fuentes</h1><p>EnergiCalc reúne calculadoras de energía doméstica que se ejecutan en tu navegador. Cada página muestra su fórmula, un ejemplo resuelto, sus supuestos y sus limitaciones. Revisión del contenido: diciembre de 2026.</p>
+<h2>Unidades</h2><p>La potencia se expresa en vatios (W) o kilovatios (kW) y la energía en kilovatios hora (kWh): 1 kWh equivale a 1.000 W durante una hora. La capacidad de climatización se introduce en kW (1 kW = 859,845 frigorías/h). El calor para calentar agua usa 4,186 kJ por litro y grado. Las placas se dimensionan en kWp, la potencia en condiciones estándar de 1.000 W/m².</p>
+<h2>Precios e impuestos</h2><p>Los precios del kWh, de la potencia y de las instalaciones cambian con el mercado y el contrato. Por eso las calculadoras usan los precios que introduces. Los valores iniciales son ejemplos editables y no representan una tarifa vigente. Para España, la calculadora de factura aplica el porcentaje, el mínimo del impuesto eléctrico y el IVA que indiques. El 5,11269632 % de la Ley 38/1992 es el tipo general de referencia. Comprueba el que corresponde a tu periodo de facturación. Consulta tu factura o el comparador de la CNMC para obtener precios reales.</p>
+<h2>Energía solar</h2><p>Las estimaciones solares parten de la irradiación anual en el plano de las placas y de unas pérdidas del sistema, por defecto del 14 % como en PVGIS. Son orientativas: sombras, orientación, inversor, legalización y estructura requieren el estudio de un instalador cualificado.</p>
+<h2>Precisión y redondeo</h2><p>Usa coma o punto decimal sin separador de miles. Los cálculos conservan la precisión interna y redondean solo al mostrar el resultado. Las fórmulas se comprueban con casos de referencia calculados a mano, valores extremos y entradas incorrectas antes de cada publicación.</p>
+<h2>Fuentes</h2><ul><li><a href="https://energy-efficient-products.ec.europa.eu/index_es">Base de datos europea de etiquetado energético (EPREL)</a></li><li><a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2020-1066">Circular 3/2020 de la CNMC, periodos horarios de los peajes · BOE</a></li><li><a href="https://comparador.cnmc.gob.es/">Comparador de ofertas de energía · CNMC</a></li><li><a href="https://www.idae.es/ahorra-energia">Consejos de ahorro de energía · IDAE</a></li><li><a href="https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf">Código Técnico de la Edificación, DB-HE · Ministerio de Vivienda</a></li><li><a href="https://www.idae.es/publicaciones/guia-profesional-de-tramitacion-del-autoconsumo">Guía profesional de tramitación del autoconsumo · IDAE</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741">Ley 38/1992 de Impuestos Especiales, impuesto sobre la electricidad · BOE</a></li><li><a href="https://re.jrc.ec.europa.eu/pvg_tools/es/">PVGIS, producción fotovoltaica · Comisión Europea</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-3212">Real Decreto 88/2026, contratación de potencia · BOE</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099">Reglamento electrotécnico para baja tensión · BOE</a></li></ul></article></div><div data-preview-route="/privacidad/" hidden><article class="shell article"><h1>Política de privacidad</h1><h2>Datos de los cálculos</h2><p>Las cifras que introduces se procesan en tu navegador y no se envían a EnergiCalc. La web no tiene registro de usuarios ni formularios de captación y no guarda los valores de las calculadoras.</p>
+<h2>Alojamiento</h2><p>Cloudflare puede tratar datos técnicos de conexión, como la dirección IP, para entregar y proteger la web. <a href="https://www.cloudflare.com/privacypolicy/">Privacidad de Cloudflare</a>.</p></article></div><div data-preview-route="/cookies/" hidden><article class="shell article"><h1>Política de cookies</h1><p>EnergiCalc no instala cookies propias. Las calculadoras funcionan sin cookies.</p></article></div><div data-preview-route="/aviso-legal/" hidden><article class="shell article"><h1>Aviso legal y condiciones de uso</h1><p>EnergiCalc es un sitio web gratuito e independiente con calculadoras orientativas de consumo eléctrico, ahorro energético y energía solar. No vende energía ni instalaciones y no está vinculado a comercializadoras, distribuidoras ni instaladores.</p>
+<h2>Alcance de los resultados</h2><p>Los resultados dependen de los datos que introduces y de los supuestos explicados en cada página. No sustituyen la factura de tu comercializadora, un certificado, un boletín eléctrico ni el dimensionamiento de un profesional cualificado.</p>
+<h2>Contenido comercial</h2><p>El sitio prevé financiarse con publicidad. Si en el futuro se incorporan enlaces de afiliación, se identificarán como tales junto al enlace y no modificarán los cálculos.</p></article></div><div data-preview-route="/404.html" hidden><article class="shell article"><h1>Página no encontrada</h1><p><a href="#/#calculadoras">Volver a las calculadoras</a></p></article></div></main><footer><div class="shell footer-inner"><a class="brand" href="#/"><span class="mark" aria-hidden="true"><i></i><i></i></span>EnergiCalc</a>
+<nav aria-label="Información del sitio"><a href="#/contacto/">Contacto</a><a href="#/privacidad/">Privacidad</a>
+<a href="#/cookies/">Cookies</a><a href="#/aviso-legal/">Aviso legal</a></nav></div></footer><script>"use strict";
+
+// Fórmulas puras de EnergiCalc. Cada herramienta recibe valores numéricos ya validados
+// y devuelve { rows: [principal, ...detalles], bars: [...] } sin tocar el DOM.
+const EnergiFormulas = (() => {
+  const row = (label, value, unit = "money") => ({ label, value, unit });
+  const parse = text => /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(String(text).trim())
+    ? Number(String(text).trim().replace(",", ".")) : NaN;
+  const output = (rows, bars = []) => ({ rows, bars });
+  const WATER_KWH_PER_L_K = 4.186 / 3600; // kWh para calentar 1 L de agua 1 K
+  const KW_TO_FRIGORIES = 859.845;        // 1 kW = 859,845 frigorías/h
+
+  function fieldError(field, message) {
+    throw Object.assign(new RangeError(message), { field });
+  }
+
+  const payback = (investment, saving) => saving > 0 ? investment / saving : null;
+
+  const tools = {
+    "consumo-electrico-kwh": v => {
+      const kw = v.watts * v.units / 1000;
+      const daily = kw * v.hours;
+      const monthly = daily * v.days;
+      return output([row("Consumo mensual", monthly, "kWh"), row("Consumo diario de uso", daily, "kWh"),
+        row("Consumo anual", monthly * 12, "kWh"), row("Potencia total conectada", kw, "kW")]);
+    },
+    "coste-electricidad": v => {
+      const net = v.kwh * v.price;
+      const taxes = net * v.tax / 100;
+      return output([row("Coste con impuestos", net + taxes), row("Coste sin impuestos", net),
+        row("Impuestos", taxes), row("Precio final por kWh", v.price * (1 + v.tax / 100), "money/kWh")]);
+    },
+    "factura-luz": v => {
+      const power = v.days * (v.kw * v.powerPrice + v.valleyKw * v.valleyPowerPrice);
+      const energy = v.kwh * v.price;
+      const electricTax = Math.max((power + energy) * v.iee / 100, v.kwh * v.ieeMinimum);
+      const meter = v.meter * v.days;
+      const vat = (power + energy + electricTax + meter) * v.vat / 100;
+      const total = power + energy + electricTax + meter + vat;
+      return output([row("Factura estimada", total), row("Término de potencia", power),
+        row("Término de energía", energy), row("Impuesto eléctrico", electricTax),
+        row("Alquiler del contador", meter), row("IVA", vat),
+        row("Coste medio por kWh", v.kwh > 0 ? total / v.kwh : null, "money/kWh")],
+      [row("Potencia", power), row("Energía", energy), row("Impuestos", electricTax + vat), row("Contador", meter)]);
+    },
+    "tarifa-horaria": v => {
+      if (v.peak + v.flat > 100) fieldError("flat", "Los porcentajes de punta y llano no pueden superar el 100 % en total.");
+      const valley = 100 - v.peak - v.flat;
+      const average = (v.peak * v.peakPrice + v.flat * v.flatPrice + valley * v.valleyPrice) / 100;
+      const hourly = v.kwh * average;
+      const single = v.kwh * v.singlePrice;
+      return output([row("Ahorro mensual con tramos (negativo si encarece)", single - hourly), row("Coste con tramos horarios", hourly),
+        row("Coste con precio único", single), row("Precio medio con tramos", average, "money/kWh"),
+        row("Consumo en valle", valley, "%"), row("Ahorro anual estimado", (single - hourly) * 12)],
+      [row("Tramos horarios", hourly), row("Precio único", single)]);
+    },
+    "potencia-contratada": v => {
+      const watts = v.cooking + v.oven + v.washing + v.climate + v.water + v.other;
+      const kw = watts * (1 + v.margin / 100) / 1000;
+      const suggested = kw > 0 && kw <= 15 ? Math.max(1, Math.ceil(kw * 10 - 1e-9)) / 10 : null;
+      return output([row("Potencia orientativa en pasos de 0,1 kW", suggested, "kW"), row("Potencia simultánea con margen", kw, "kW"),
+        row("Potencia simultánea sin margen", watts / 1000, "kW"), row("Intensidad aproximada a 230 V", kw * 1000 / 230, "A")]);
+    },
+    "amperios-vatios": v => {
+      const factor = (v.phase === "tri" ? Math.sqrt(3) : 1) * v.voltage * v.pf;
+      if (v.direction === "aw") {
+        const watts = v.value * factor;
+        return output([row("Potencia", watts, "W"), row("Potencia en kW", watts / 1000, "kW")]);
+      }
+      const amps = v.value / factor;
+      return output([row("Intensidad", amps, "A"), row("Potencia en kW", v.value / 1000, "kW")]);
+    },
+    "consumo-aire-acondicionado": v => {
+      const electricKw = v.capacity / v.eer;
+      const kwh = electricKw * v.hours * v.days * v.load / 100;
+      return output([row("Coste de la temporada", kwh * v.price), row("Consumo de la temporada", kwh, "kWh"),
+        row("Potencia eléctrica a plena carga", electricKw, "kW"), row("Coste por hora de uso", electricKw * v.load / 100 * v.price),
+        row("Capacidad en frigorías por hora", v.capacity * KW_TO_FRIGORIES, "frig/h")]);
+    },
+    "calefaccion-electrica": v => {
+      const heat = v.watts / 1000 * v.hours * v.days * v.load / 100;
+      const resistance = heat * v.price;
+      const pump = heat / v.cop * v.price;
+      return output([row("Coste con emisor de resistencia", resistance), row("Calor entregado en la temporada", heat, "kWh"),
+        row("Coste equivalente con bomba de calor", pump), row("Diferencia en la temporada", resistance - pump),
+        row("Consumo con bomba de calor", heat / v.cop, "kWh")],
+      [row("Resistencia", resistance), row("Bomba de calor", pump)]);
+    },
+    "consumo-termo-electrico": v => {
+      if (v.setpoint <= v.cold) fieldError("setpoint", "La temperatura del termo debe superar la del agua de red.");
+      const heating = v.litres * (v.setpoint - v.cold) * WATER_KWH_PER_L_K / (v.efficiency / 100);
+      const daily = heating + v.standby;
+      return output([row("Coste anual", daily * 365 * v.price), row("Consumo diario", daily, "kWh"),
+        row("Consumo anual", daily * 365, "kWh"), row("Calentamiento del agua al año", heating * 365, "kWh"),
+        row("Pérdidas en reposo al año", v.standby * 365, "kWh"), row("Coste mensual medio", daily * 365 * v.price / 12)],
+      [row("Calentamiento", heating * 365 * v.price), row("Pérdidas en reposo", v.standby * 365 * v.price)]);
+    },
+    "lavadora-secadora": v => {
+      const cycles = v.cycles * 52;
+      const washer = cycles * v.washKwh;
+      const dryer = cycles * v.dryShare / 100 * v.dryKwh;
+      return output([row("Coste anual de lavado y secado", (washer + dryer) * v.price), row("Coste anual de la lavadora", washer * v.price),
+        row("Coste anual de la secadora", dryer * v.price), row("Consumo anual total", washer + dryer, "kWh"),
+        row("Coste por colada completa", (v.washKwh + v.dryShare / 100 * v.dryKwh) * v.price)],
+      [row("Lavadora", washer * v.price), row("Secadora", dryer * v.price)]);
+    },
+    "consumo-horno": v => {
+      const perUse = v.watts / 1000 * v.minutes / 60 * v.duty / 100;
+      const yearly = perUse * v.uses * 52;
+      return output([row("Coste por uso", perUse * v.price), row("Consumo por uso", perUse, "kWh"),
+        row("Consumo anual", yearly, "kWh"), row("Coste anual", yearly * v.price)]);
+    },
+    "renovar-frigorifico": v => {
+      const saved = v.oldKwh - v.newKwh;
+      const saving = saved * v.price;
+      return output([row("Ahorro anual", saving), row("Energía ahorrada al año", saved, "kWh"),
+        row("Años para recuperar la compra", payback(v.cost, saving), "años"), row("Ahorro en 10 años", saving * 10 - v.cost)],
+      [row("Frigorífico actual", v.oldKwh * v.price), row("Frigorífico nuevo", v.newKwh * v.price)]);
+    },
+    "ahorro-bombillas-led": v => {
+      const hours = v.hours * 365;
+      const before = v.count * v.oldW * hours / 1000;
+      const after = v.count * v.ledW * hours / 1000;
+      const saving = (before - after) * v.price;
+      return output([row("Ahorro anual", saving), row("Energía ahorrada al año", before - after, "kWh"),
+        row("Coste anual antes", before * v.price), row("Coste anual con LED", after * v.price),
+        row("Inversión en LED", v.count * v.ledCost), row("Años para recuperar la inversión", payback(v.count * v.ledCost, saving), "años")],
+      [row("Bombillas actuales", before * v.price), row("LED", after * v.price)]);
+    },
+    "consumo-modo-espera": v => {
+      const yearly = v.devices * v.watts * v.hours * 365 / 1000;
+      return output([row("Coste anual del modo espera", yearly * v.price), row("Consumo anual", yearly, "kWh"),
+        row("Consumo mensual medio", yearly / 12, "kWh"), row("Potencia en espera total", v.devices * v.watts, "W")]);
+    },
+    "numero-placas-solares": v => {
+      const specific = v.irradiation * (1 - v.losses / 100);
+      const target = v.consumption * v.coverage / 100;
+      const required = target / specific;
+      const panels = Math.max(1, Math.ceil(required * 1000 / v.panelWp - 1e-9));
+      const installed = panels * v.panelWp / 1000;
+      return output([row("Placas necesarias", panels, "placas"), row("Potencia necesaria", required, "kWp"),
+        row("Potencia instalada", installed, "kWp"), row("Producción anual estimada", installed * specific, "kWh"),
+        row("Producción específica", specific, "kWh/kWp"), row("Superficie aproximada de placas", panels * v.area, "m²")]);
+    },
+    "amortizacion-placas-solares": v => {
+      if (v.subsidy > v.investment) fieldError("subsidy", "La subvención no puede superar la inversión.");
+      const net = v.investment - v.subsidy;
+      const value = v.self / 100 * v.buyPrice + (1 - v.self / 100) * v.surplusPrice;
+      let total = 0, years = net === 0 ? 0 : null;
+      for (let year = 1; year <= v.years; year++) {
+        const saving = v.production * (1 - v.degradation / 100) ** (year - 1) * value - v.maintenance;
+        if (years === null && saving > 0 && total + saving >= net) years = year - 1 + (net - total) / saving;
+        total += saving;
+      }
+      const first = v.production * value - v.maintenance;
+      return output([row("Periodo de amortización", years, "años"), row("Ahorro del primer año", first),
+        row("Ahorro acumulado en la vida útil", total), row("Beneficio neto", total - net),
+        row("Rentabilidad total sobre la inversión", net > 0 ? (total - net) / net * 100 : null, "%"), row("Inversión neta", net)],
+      [row("Inversión neta", net), row("Ahorro acumulado", total)]);
+    },
+    "baterias-solares": v => {
+      const delivered = v.night * v.days;
+      const usable = delivered / (v.efficiency / 100);
+      const nominal = usable / (v.dod / 100);
+      return output([row("Capacidad nominal recomendada", nominal, "kWh"), row("Consumo cubierto durante la autonomía", delivered, "kWh"),
+        row("Energía extraída de la batería", usable, "kWh"),
+        row("Capacidad en amperios hora", nominal * 1000 / v.voltage, "Ah")]);
+    }
+  };
+
+  return { parse, tools };
+})();
+
+if (typeof module !== "undefined") module.exports = EnergiFormulas;
+</script><script>"use strict";
+
+const decimals = new Intl.NumberFormat("es", { maximumFractionDigits: 3 });
+const significant = new Intl.NumberFormat("es", { maximumSignificantDigits: 3 });
+
+function formatted({ value, unit }, currency) {
+  if (value === null) return "No aplicable con estos datos";
+  if (unit.startsWith("money")) {
+    const per = unit.split("/")[1];
+    const options = { style: "currency", currency, currencyDisplay: "code" };
+    if (per) options.maximumFractionDigits = 4;
+    const amount = new Intl.NumberFormat("es", options).format(value);
+    return per ? amount + "/" + per : amount;
+  }
+  const formatter = value !== 0 && Math.abs(value) < .001 ? significant : decimals;
+  return formatter.format(value) + (unit ? "\u00a0" + unit : "");
+}
+
+for (const form of document.querySelectorAll("[data-calculator]")) {
+  const tool = EnergiFormulas.tools[form.dataset.calculator];
+  const fields = Array.from(form.querySelectorAll("input, select"));
+  const currency = form.elements.namedItem("currency");
+  const result = form.closest(".workbench").querySelector(".result");
+  const box = result.querySelector(".result-content");
+  const placeholder = result.querySelector(".result-placeholder");
+  const heading = box.querySelector(".result-label");
+  const total = box.querySelector(".result-value");
+  const details = box.querySelector("dl");
+  const feedback = form.querySelector(".feedback");
+
+  function clearFeedback() {
+    feedback.textContent = "";
+    for (const field of fields) {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+    }
+  }
+
+  function calculate(focusOnError) {
+    clearFeedback();
+    const values = {};
+    try {
+      for (const input of fields) {
+        if (input.disabled) continue;
+        if (input.tagName === "SELECT") {
+          values[input.name] = input.value;
+          continue;
+        }
+        const value = EnergiFormulas.parse(input.value);
+        const minimum = Number(input.dataset.min);
+        const maximum = Number(input.dataset.max);
+        const integer = input.inputMode === "numeric";
+        if (!Number.isFinite(value) || value < minimum || value > maximum || (integer && !Number.isInteger(value))) {
+          const label = input.labels[0].textContent;
+          const message = label + ". Introduce " + (integer ? "un número entero" : "un número") +
+            " entre " + decimals.format(minimum) + " y " + decimals.format(maximum) + ".";
+          throw Object.assign(new RangeError(message), { field: input.name });
+        }
+        values[input.name] = value;
+      }
+      const { rows: [primary, ...rows], bars } = tool(values);
+      const unit = currency?.value || "EUR";
+      heading.textContent = primary.label;
+      total.textContent = formatted(primary, unit);
+      details.replaceChildren();
+      for (const row of rows) {
+        const term = document.createElement("dt");
+        const definition = document.createElement("dd");
+        term.textContent = row.label;
+        definition.textContent = formatted(row, unit);
+        details.append(term, definition);
+      }
+      const graph = box.querySelector(".chart");
+      if (graph) {
+        const max = Math.max(1e-9, ...bars.map(bar => bar.value));
+        const min = Math.min(0, ...bars.map(bar => bar.value));
+        const list = graph.querySelector("ul");
+        list.replaceChildren();
+        for (const bar of bars) {
+          const item = document.createElement("li");
+          const label = document.createElement("span");
+          label.textContent = bar.label + " · " + formatted(bar, unit);
+          const meter = document.createElement("meter");
+          meter.max = max;
+          meter.min = min;
+          meter.value = bar.value;
+          meter.setAttribute("aria-label", label.textContent);
+          item.append(label, meter);
+          list.append(item);
+        }
+      }
+      box.hidden = false;
+      placeholder.hidden = true;
+    } catch (error) {
+      if (!error.field) throw error;
+      box.hidden = true;
+      placeholder.hidden = false;
+      feedback.textContent = error.message;
+      const input = form.elements.namedItem(error.field);
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", feedback.id);
+      if (focusOnError) input.focus();
+    }
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    calculate(true);
+  });
+  form.addEventListener("input", () => {
+    clearFeedback();
+    box.hidden = true;
+    placeholder.hidden = false;
+  });
+  form.querySelector("button[type=submit]").disabled = false;
+  if (fields.every(field => field.value !== "")) calculate(false);
+}
+
+const previewSections = Array.from(document.querySelectorAll("[data-preview-route]"));
+if (previewSections.length) {
+  const main = document.getElementById("contenido");
+  document.querySelector(".skip").addEventListener("click", event => {
+    event.preventDefault();
+    main.focus();
+  });
+  const showRoute = () => {
+    const route = location.hash.slice(1) || "/";
+    const [path, anchor] = route.split("#");
+    const active = previewSections.find(section => section.dataset.previewRoute === path) || previewSections[0];
+    for (const section of previewSections) section.hidden = section !== active;
+    const target = anchor && document.getElementById(anchor);
+    if (target) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    } else {
+      main.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  };
+  window.addEventListener("hashchange", showRoute);
+  showRoute();
+}
+</script></body></html>
